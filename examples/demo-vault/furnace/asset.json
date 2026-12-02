@@ -1,0 +1,62 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "fv": "https://figvault.dev/schema/",
+    "identifier": "identifier",
+    "derivatives": "fv:derivatives",
+    "geometry": "fv:geometry",
+    "provenance": "fv:provenance"
+  },
+  "@type": "ImageObject",
+  "identifier": "furnace",
+  "name": "furnace",
+  "keywords": [],
+  "category": "furnace",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "fv:licenseId": "CC0-1.0",
+  "fv:attributionRequired": false,
+  "fv:textLive": false,
+  "encoding": [
+    {
+      "@type": "MediaObject",
+      "contentUrl": "canonical.svg",
+      "encodingFormat": "image/svg+xml",
+      "name": "canonical.svg",
+      "contentSize": 128804,
+      "fv:role": "canonical"
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "preview.png",
+      "encodingFormat": "image/png",
+      "name": "preview.png",
+      "contentSize": 52808
+    },
+    {
+      "@type": "MediaObject",
+      "contentUrl": "source.pptx",
+      "encodingFormat": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "name": "source.pptx",
+      "contentSize": 28820
+    }
+  ],
+  "derivatives": [
+    "canonical.svg",
+    "preview.png",
+    "source.pptx"
+  ],
+  "geometry": {
+    "width": 3240000,
+    "height": 3240000,
+    "unit": "emu",
+    "aspectRatio": 1.0
+  },
+  "provenance": {
+    "deck": "demo",
+    "slide": 1,
+    "sourceSha256": "6dad4ef83fee5973c4e62dcac9989195bb29c39929a880a9928d3a0e27f6b709",
+    "tool": "figvault 0.1.0"
+  },
+  "contentUrl": "canonical.svg",
+  "encodingFormat": "image/svg+xml"
+}

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" role="img"
+     aria-label="figvault pipeline: a slide page becomes a verified SVG asset">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .bg     { fill: #f8fafc; }
+      .box    { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box-key{ fill: #eff6ff; stroke: #60a5fa; stroke-width: 2; }
+      .tool   { fill: #eef2f7; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .t      { fill: #0f172a; font: 600 15px -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .t-sm   { fill: #334155; font: 500 12.5px -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .t-tool { fill: #475569; font: 500 12px -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .t-note { fill: #64748b; font: 400 12px -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .line   { stroke: #94a3b8; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="330" rx="14"/>
+
+  <!-- authoring source -->
+  <rect class="box" x="26" y="118" width="132" height="62" rx="9"/>
+  <text class="t" x="92" y="144" text-anchor="middle">deck.pptx</text>
+  <text class="t-sm" x="92" y="163" text-anchor="middle">one page</text>
+
+  <path class="line" d="M 162 149 L 196 149"/>
+
+  <!-- libreoffice -->
+  <rect class="tool" x="200" y="112" width="122" height="74" rx="9"/>
+  <text class="t-tool" x="261" y="139" text-anchor="middle">LibreOffice</text>
+  <text class="t-tool" x="261" y="156" text-anchor="middle">PDF export</text>
+  <text class="t-note" x="261" y="173" text-anchor="middle">faithful</text>
+
+  <path class="line" d="M 326 149 L 360 149"/>
+
+  <rect class="box" x="364" y="118" width="118" height="62" rx="9"/>
+  <text class="t" x="423" y="144" text-anchor="middle">page.pdf</text>
+  <text class="t-sm" x="423" y="163" text-anchor="middle">every shape</text>
+
+  <path class="line" d="M 486 149 L 520 149"/>
+
+  <!-- poppler -->
+  <rect class="tool" x="524" y="112" width="122" height="74" rx="9"/>
+  <text class="t-tool" x="585" y="139" text-anchor="middle">pdftocairo</text>
+  <text class="t-tool" x="585" y="156" text-anchor="middle">SVG export</text>
+  <text class="t-note" x="585" y="173" text-anchor="middle">real vectors</text>
+
+  <path class="line" d="M 650 149 L 684 149"/>
+
+  <rect class="box" x="688" y="118" width="118" height="62" rx="9"/>
+  <text class="t" x="747" y="144" text-anchor="middle">page.svg</text>
+  <text class="t-sm" x="747" y="163" text-anchor="middle">untidy</text>
+
+  <path class="line" d="M 792 136 Q 820 118 842 100"/>
+  <path class="line" d="M 792 163 Q 820 182 842 200"/>
+
+  <!-- outputs -->
+  <rect class="box-key" x="846" y="74" width="108" height="44" rx="9"/>
+  <text class="t-sm" x="900" y="101" text-anchor="middle">canonical.svg</text>
+
+  <rect class="box-key" x="846" y="178" width="108" height="44" rx="9"/>
+  <text class="t-sm" x="900" y="205" text-anchor="middle">preview.png</text>
+
+  <text class="t-note" x="900" y="246" text-anchor="middle">Chrome draws</text>
+  <text class="t-note" x="900" y="261" text-anchor="middle">the preview</text>
+
+  <!-- why pdf -->
+  <rect x="26" y="228" width="806" height="74" rx="9" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.2"/>
+  <text class="t-sm" x="44" y="252">Why the detour through PDF?</text>
+  <text class="t-note" x="44" y="272">LibreOffice's own SVG export silently dropped two of four switches on a measured test page,</text>
+  <text class="t-note" x="44" y="289">while its PDF export kept them. The detour costs editable text; it buys fidelity.</text>
+</svg>

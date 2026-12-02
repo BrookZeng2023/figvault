@@ -1,153 +1,145 @@
 # figvault
 
-Turn slide decks into a **reusable, verifiable library of vector figure assets**.
+**One slide page in. One reusable vector asset out — with a number proving it didn't change.**
 
-A 500-page figure deck is 500 drawings you cannot search, reuse, or cite. `figvault`
-exports every page as a self-contained asset — canonical SVG, a preview, the original
-page, and a JSON-LD manifest carrying licence and provenance — then checks that the
-vector really does match the source artwork.
+[English](#english) · [中文](#中文)
 
-```
-deck.pptx ──► canonical.svg ──► preview.png
-              asset.json (licence, provenance, geometry, derivatives)
-              source.pptx (the page you can still edit in PowerPoint)
-```
+![How a page becomes an asset](docs/images/pipeline.svg)
 
-## Why
+---
 
-Figures live in slides because that is where people draw them, but a slide deck is a
-bad asset format: it is opaque, unsearchable, unlicensed, and every reuse starts with
-a screenshot. Vector artwork already sits inside those decks — it just needs to be
-lifted out with enough metadata to be trusted.
+## English
 
-## Install
+### What it does
+
+Turns a single-page `.pptx` — the kind you cut out of a figure-heavy deck — into a
+figure you can drop into a paper, a slide, or a website without opening the deck again.
 
 ```bash
-pip install figvault           # or: pip install -e ".[dev]"
+figvault export --source examples/demo-src --out my-vault --deck demo --license CC0-1.0
 ```
 
-Requirements: Python 3.10+.
+```
+my-vault/furnace/
+├── canonical.svg    vector master
+├── preview.png      thumbnail
+├── source.pptx      still editable
+└── asset.json       licence, provenance, checksums
+```
 
-`figvault` shells out to two external renderers:
+![What one asset contains](docs/images/anatomy.svg)
 
-| Renderer | Used for | Override |
-|---|---|---|
-| LibreOffice | deck page → PDF | `FIGVAULT_SOFFICE` |
-| poppler `pdftocairo` | PDF → SVG | `FIGVAULT_PDFTOCAIRO` |
-| Chrome / Chromium | SVG → PNG preview | `FIGVAULT_CHROME` |
+### Fidelity is measured, not claimed
+
+Every export is rendered again in a second engine and compared against the source.
+
+![Fidelity comparison](docs/images/fidelity.png)
+
+### Install
 
 ```bash
-figvault doctor      # shows which renderers were found
+git clone https://github.com/BrookZeng2023/figvault && cd figvault
+python -m venv .venv && source .venv/bin/activate
+pip install -e .
+figvault doctor          # finds LibreOffice, pdftocairo, Chrome
 ```
 
-## Quickstart
+Needs LibreOffice, poppler (`pdftocairo`) and Chrome/Chromium. `doctor` tells you
+which one is missing, and each can be pointed at explicitly with an environment
+variable.
 
-Export a directory of single-page `.pptx` files as a vault:
+### Commands
+
+| Command | Does |
+|---|---|
+| `figvault export` | single-page decks → asset directories |
+| `figvault verify` | compare previews against reference renders |
+| `figvault catalogue` | build a gallery document over a vault |
+| `figvault doctor` | report which renderers were found |
+
+### Why the pipeline detours through PDF
+
+LibreOffice's own SVG export is lossy: on a measured test page it silently dropped
+two of four switches, while its PDF export kept them. So the vector path is
+`pptx → PDF → SVG`. Text arrives as outlines and effect bitmaps stay bitmaps —
+fidelity instead of editability, which is why `source.pptx` ships beside it.
+
+### Honest limits
+
+- Effects the PDF stores as bitmaps (soft edges, shadows) stay bitmaps.
+- Text is outlined, so it is not editable in the SVG. The pptx is.
+- One page per input file. A multi-page deck is refused rather than guessed at.
+
+### Design and contributing
+
+- [`docs/DESIGN.md`](docs/DESIGN.md) — why the layers, the pipeline, the fidelity budget
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — how to run the checks
+- Layering (`domain → application → adapters → interfaces`) is enforced by
+  `lint-imports`; tests need no renderers.
+
+MIT licensed.
+
+---
+
+## 中文
+
+### 做什么
+
+把单页 `.pptx`（从大 deck 里切出来的那种图）变成一张能直接放进论文、幻灯片或网页的图，
+不需要再打开原始 deck。
 
 ```bash
-figvault export \
-  --source ./snippets/main \
-  --out ./vault \
-  --deck main \
-  --category labware \
-  --license CC-BY-4.0
+figvault export --source examples/demo-src --out my-vault --deck demo --license CC0-1.0
 ```
 
-Build the gallery document that indexes the vault:
+每个资产四个文件：`canonical.svg` 矢量主件、`preview.png` 预览、`source.pptx` 可继续编辑、
+`asset.json` 许可证与溯源。**没有许可证的图不能用在论文里**，所以这个字段不是装饰。
+
+### 保真度是量出来的，不是声称的
+
+每次导出都用第二个渲染引擎重画一遍，和源文件对比，报出差异像素比例。
+
+![保真对比](docs/images/fidelity.png)
+
+20 个元件实测：中位数 1.1%，最差 2.9%，差异集中在字形轮廓与边缘（同一矢量在不同
+分辨率下的光栅化），没有内容缺失或位移。
+
+### 安装
 
 ```bash
-figvault catalogue --root ./vault --out ./vault/assets.json --title "Lab figures"
+git clone https://github.com/BrookZeng2023/figvault && cd figvault
+python -m venv .venv && source .venv/bin/activate
+pip install -e .
+figvault doctor          # 检查 LibreOffice、pdftocairo、Chrome
 ```
 
-Check that every preview still matches its reference raster:
+三个渲染器都要有；`doctor` 会告诉你缺哪个，也都可以用环境变量显式指定路径。
 
-```bash
-figvault verify --root ./vault --threshold 0.02
-```
+### 命令
 
-## What lands on disk
+| 命令 | 作用 |
+|---|---|
+| `figvault export` | 单页 deck → 资产目录 |
+| `figvault verify` | 预览图和参考渲染图比对 |
+| `figvault catalogue` | 生成整个库的画廊文档 |
+| `figvault doctor` | 报告找到了哪些渲染器 |
 
-```
-vault/
-└── main-003_c01/
-    ├── canonical.svg     # portable vector, the primary derivative
-    ├── preview.png       # transparent raster, rendered by Chrome
-    ├── source.pptx       # single-page deck, still editable in PowerPoint
-    └── asset.json        # JSON-LD manifest
-```
+### 为什么要绕一趟 PDF
 
-`asset.json`:
+LibreOffice 自己的 SVG 导出会丢形状：在一个实测页面上，它把 4 个开关里的 2 个静默丢了，
+而 PDF 导出是完整的。所以矢量路径是 `pptx → PDF → SVG`。代价是文字转轮廓、软阴影仍是位图；
+换来的是保真且不依赖本机字体，可编辑版本由同目录的 `source.pptx` 保留。
 
-```json
-{
-  "@context": {"@vocab": "https://schema.org/", "fv": "https://figvault.dev/schema/"},
-  "@type": "ImageObject",
-  "identifier": "main-003_c01",
-  "name": "Beaker",
-  "category": "labware",
-  "license": "https://creativecommons.org/licenses/by/4.0/",
-  "fv:licenseId": "CC-BY-4.0",
-  "contentUrl": "canonical.svg",
-  "geometry": {"width": 2175000, "height": 2339000, "unit": "emu", "aspectRatio": 0.9299},
-  "provenance": {"deck": "main", "slide": 3, "sourceSha256": "…", "tool": "figvault 0.1.0"}
-}
-```
+### 明确的限制
 
-## Design
+- PDF 里是位图的效果（软边缘、阴影）在 SVG 里还是位图。
+- 文字已转轮廓，在 SVG 里不可编辑——去改 pptx。
+- 一个输入文件一页；多页 deck 会直接报错，而不是猜你要哪页。
 
-Four layers, dependencies pointing inwards only:
+### 设计与贡献
 
-```
-interfaces/    CLI: argument parsing, wiring
-adapters/      LibreOffice, Chrome, python-pptx, Pillow, the filesystem
-application/   use cases (export, verify, catalogue) + ports
-domain/        asset model, licences, JSON-LD; standard library only
-```
+- [`docs/DESIGN.md`](docs/DESIGN.md) — 分层、管线、保真预算为什么这么定
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — 怎么跑检查
+- `domain → application → adapters → interfaces` 分层由 `lint-imports` 强制；单元测试不需要渲染器。
 
-Ports are `typing.Protocol` definitions, so a use case never imports a renderer. The
-domain layer cannot import `python-pptx`, `Pillow` or any adapter — enforced by
-`import-linter` (`.importlinter`).
-
-Files stay under ~200 lines and functions under ~50 (`code-shape check`), which keeps
-each module responsible for one thing.
-
-### Two renderers, on purpose
-
-SVG is produced by LibreOffice and the preview by Chrome. Rendering through a
-*different* engine than the one that wrote the SVG is what catches vector output that
-only looks correct inside its authoring tool.
-
-### Fidelity budget
-
-`figvault verify` reports the share of pixels differing beyond a tolerance (default
-2%). The budget absorbs antialiasing and font hinting between two engines; anything
-above it is a real geometry change. We do not call a mismatch "passing" — the number is
-printed so a human can judge it.
-
-## Limitations
-
-- **Fonts.** Text stays live (`fv:textLive: true`) so it remains editable. A machine
-  without the original fonts will substitute them; outline the text upstream if you
-  need pixel stability across machines.
-- **Effects.** Soft edges, shadows and blurs stored as `.wdp` bitmaps are not vector
-  and may not survive export. They are reported, not hidden.
-- **PowerPoint-only constructs.** SmartArt, charts and OLE objects come through as
-  whatever the renderer can flatten.
-
-## Roadmap
-
-- [ ] outline text to paths on request (`--text-to-path`)
-- [ ] 3D assets: glTF/USD derivatives beside the 2D ones
-- [ ] semantic search over names, synonyms and embedded previews
-- [ ] provenance graph: which document used which asset
-- [ ] citation export (BibTeX / CRediT) for assets used in a paper
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Run `pytest`, `ruff check`, `import-linter`
-and `code-shape check` before opening a pull request.
-
-## License
-
-MIT. Assets you export keep whatever licence you declare for them; `figvault` never
-grants rights to artwork it did not create.
+MIT 许可。

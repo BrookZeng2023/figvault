@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="252" viewBox="0 0 960 252" role="img"
+     aria-label="What one asset directory contains">
+  <defs>
+    <style>
+      .bg    { fill: #f8fafc; }
+      .card  { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .t     { fill: #0f172a; font: 600 14.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .t-p   { fill: #334155; font: 400 12.5px -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .t-cap { fill: #64748b; font: 600 11.5px -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: .04em; }
+      .t-head{ fill: #0f172a; font: 600 15px -apple-system, "Helvetica Neue", Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="252" rx="14"/>
+  <text class="t-head" x="26" y="34">main-003_c01/</text>
+  <text class="t-cap" x="150" y="34">— one reusable figure, everything it needs</text>
+
+  <!-- canonical.svg -->
+  <rect class="card" x="26" y="52" width="216" height="118" rx="10"/>
+  <rect x="44" y="70" width="30" height="38" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.2"/>
+  <path d="M 52 96 L 60 84 L 67 93 L 72 88" stroke="#2563eb" stroke-width="2" fill="none"/>
+  <text class="t" x="86" y="86">canonical.svg</text>
+  <text class="t-p" x="44" y="128">Portable vector.</text>
+  <text class="t-p" x="44" y="146">Opens in Illustrator, Inkscape,</text>
+  <text class="t-p" x="44" y="162">browser, LaTeX, Office.</text>
+
+  <!-- preview.png -->
+  <rect class="card" x="266" y="52" width="216" height="118" rx="10"/>
+  <rect x="284" y="70" width="30" height="38" rx="4" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2"/>
+  <circle cx="293" cy="80" r="3" fill="#16a34a"/>
+  <path d="M 287 102 L 297 88 L 306 99 L 311 94" stroke="#16a34a" stroke-width="2" fill="none"/>
+  <text class="t" x="326" y="86">preview.png</text>
+  <text class="t-p" x="284" y="128">Browsable thumbnail.</text>
+  <text class="t-p" x="284" y="146">Transparent, ~900 px.</text>
+  <text class="t-p" x="284" y="162">Shown on a library shelf.</text>
+
+  <!-- source.pptx -->
+  <rect class="card" x="506" y="52" width="216" height="118" rx="10"/>
+  <rect x="524" y="70" width="30" height="38" rx="4" fill="#ffedd5" stroke="#fb923c" stroke-width="1.2"/>
+  <text x="539" y="96" text-anchor="middle" fill="#ea580c" font-family="Arial" font-size="13" font-weight="700">P</text>
+  <text class="t" x="566" y="86">source.pptx</text>
+  <text class="t-p" x="524" y="128">The editable original.</text>
+  <text class="t-p" x="524" y="146">One page, media inside,</text>
+  <text class="t-p" x="524" y="162">no link to its deck.</text>
+
+  <!-- asset.json -->
+  <rect class="card" x="746" y="52" width="188" height="118" rx="10"/>
+  <rect x="764" y="70" width="30" height="38" rx="4" fill="#ede9fe" stroke="#a78bfa" stroke-width="1.2"/>
+  <text x="779" y="97" text-anchor="middle" fill="#7c3aed" font-family="Arial" font-size="13" font-weight="700">{ }</text>
+  <text class="t" x="806" y="86">asset.json</text>
+  <text class="t-p" x="764" y="128">Licence, provenance,</text>
+  <text class="t-p" x="764" y="146">geometry, checksums.</text>
+  <text class="t-p" x="764" y="162">JSON-LD ImageObject.</text>
+
+  <!-- footer note -->
+  <text class="t-p" x="26" y="206" fill="#475569">Self-contained: an asset survives its deck being deleted, renamed or lost.</text>
+  <text class="t-p" x="26" y="228" fill="#94a3b8">The licence field is not decoration — artwork without one cannot be reused in a paper.</text>
+</svg>

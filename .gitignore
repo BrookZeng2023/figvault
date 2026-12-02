@@ -23,3 +23,5 @@ htmlcov/
 
 # OS
 .DS_Store
+# build scratch from the examples
+examples/.ref/
