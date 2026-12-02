@@ -1,5 +1,9 @@
 # figvault
 
+[![ci](https://github.com/BrookZeng2023/figvault/actions/workflows/ci.yml/badge.svg)](https://github.com/BrookZeng2023/figvault/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.10%2B-3776ab)
+![licence](https://img.shields.io/badge/licence-MIT-2ea44f)
+
 **One slide page in. One reusable vector asset out — with a number proving it didn't change.**
 
 [English](#english) · [中文](#中文)
