@@ -23,14 +23,6 @@ figure you can drop into a paper, a slide, or a website without opening the deck
 figvault export --source examples/demo-src --out my-vault --deck demo --license CC0-1.0
 ```
 
-```
-my-vault/furnace/
-├── canonical.svg    vector master
-├── preview.png      thumbnail
-├── source.pptx      still editable
-└── asset.json       licence, provenance, checksums
-```
-
 ![What one asset contains](docs/images/anatomy.svg)
 
 ### Fidelity is measured, not claimed
