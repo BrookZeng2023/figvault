@@ -1,0 +1,25 @@
+[importlinter]
+root_package = figvault
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Layered architecture (interfaces -> adapters -> application -> domain)
+type = layers
+layers =
+    figvault.interfaces
+    figvault.adapters
+    figvault.application
+    figvault.domain
+
+[importlinter:contract:domain-pure]
+name = Domain depends on the standard library only
+type = forbidden
+source_modules =
+    figvault.domain
+forbidden_modules =
+    figvault.application
+    figvault.adapters
+    figvault.interfaces
+    pptx
+    PIL
+    lxml

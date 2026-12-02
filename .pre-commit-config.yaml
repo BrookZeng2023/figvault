@@ -1,0 +1,30 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: pytest -q
+        language: system
+        pass_filenames: false
+        types: [python]
+
+      - id: import-linter
+        name: import-linter (layer contracts)
+        entry: lint-imports
+        language: system
+        pass_filenames: false
+        files: ^src/.*\.py$
+
+      - id: code-shape
+        name: code-shape (file and function size)
+        entry: code-shape check src tests
+        language: system
+        pass_filenames: false
+        types: [python]
