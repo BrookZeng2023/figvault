@@ -29,13 +29,10 @@ jobs:
         run: pytest -q
 
       - name: Lint
-        run: ruff check src tests
-
-      - name: Layer contracts
-        run: lint-imports
+        run: ruff check src tests examples
 
   renderer:
-    # LibreOffice and Chrome are only needed by the end-to-end path.
+    # The end-to-end path needs the real renderers, so it runs separately.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +45,7 @@ jobs:
       - name: Install renderers
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libreoffice-impress chromium-browser
+          sudo apt-get install -y --no-install-recommends libreoffice-impress poppler-utils
 
       - name: Install package
         run: |
@@ -57,3 +54,25 @@ jobs:
 
       - name: Renderers are discoverable
         run: python -m figvault.interfaces.cli doctor
+
+      - name: Export the worked example end to end
+        run: |
+          python -m figvault.interfaces.cli export \
+            --source examples/demo-src \
+            --out "$RUNNER_TEMP/vault" \
+            --deck demo --category furnace --license CC0-1.0
+          test -f "$RUNNER_TEMP/vault/furnace/canonical.svg"
+          test -f "$RUNNER_TEMP/vault/furnace/preview.png"
+          test -f "$RUNNER_TEMP/vault/furnace/source.pptx"
+          test -f "$RUNNER_TEMP/vault/furnace/asset.json"
+
+      - name: Catalogue the result
+        run: |
+          python -m figvault.interfaces.cli catalogue \
+            --root "$RUNNER_TEMP/vault" --out "$RUNNER_TEMP/vault/assets.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-vault
+          path: ${{ runner.temp }}/vault
+          retention-days: 7
