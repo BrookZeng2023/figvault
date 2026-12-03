@@ -136,3 +136,17 @@ def test_publish_hands_files_to_the_writer(page):
     writer = FakeWriter()
     publish(asset, files, writer)
     assert set(writer.written[asset.identifier]) == set(files)
+
+def test_page_number_comes_from_the_snippet_name():
+    """Re-batching must not renumber what the asset claims about itself."""
+    from figvault.interfaces.cli import _slide_number
+
+    assert _slide_number("main-003_c01", fallback=99) == 3
+    assert _slide_number("toc33-041", fallback=99) == 41
+    assert _slide_number("upd-7_c2", fallback=99) == 7
+
+
+def test_unnumbered_name_falls_back_to_position():
+    from figvault.interfaces.cli import _slide_number
+
+    assert _slide_number("furnace", fallback=7) == 7
