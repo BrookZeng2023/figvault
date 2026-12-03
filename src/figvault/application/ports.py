@@ -64,8 +64,12 @@ class SvgRasterizer(Protocol):
 class AssetWriter(Protocol):
     """Persists an asset directory."""
 
-    def write(self, asset_id: str, files: Mapping[str, bytes]) -> Path:
-        """Write ``files`` (name -> bytes) under the asset directory."""
+    def write(self, asset_id: str, files: Mapping[str, bytes]) -> Path | None:
+        """Write ``files`` (name -> bytes) under the asset directory.
+
+        Returns ``None`` when the writer keeps existing assets and this one was
+        already there; callers report that as skipped, not as a failure.
+        """
 
 
 class ImageComparator(Protocol):

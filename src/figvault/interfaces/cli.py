@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -49,13 +50,14 @@ def cmd_export(args: argparse.Namespace) -> int:
         files = files[: args.limit]
 
     failures = 0
+    skipped = 0
     for index, source in enumerate(files, start=1):
         request = AssetRequest(
             identifier=source.stem,
             source=source,
             name=args.name_prefix + source.stem if args.name_prefix else source.stem,
             deck=args.deck,
-            slide=index,
+            slide=_slide_number(source.stem, index),
             category=args.category,
             license=license_,
             preview_width=args.preview_width,
@@ -65,14 +67,21 @@ def cmd_export(args: argparse.Namespace) -> int:
                 request, reader=reader, exporter=exporter, tidier=_Tidy(),
                 rasterizer=rasterizer,
             )
-            publish(asset, payload, writer)
+            if publish(asset, payload, writer) is None:
+                skipped += 1
+                print(f"[{index}/{len(files)}] {asset.identifier}: already present, skipped",
+                      file=sys.stderr)
+                continue
             print(f"[{index}/{len(files)}] {asset.identifier} "
                   f"({asset.primary.filename}, text_live={asset.text_is_live})",
                   file=sys.stderr)
         except FigvaultError as exc:
             failures += 1
             print(f"[{index}/{len(files)}] {source.stem}: {exc}", file=sys.stderr)
-    print(json.dumps({"exported": len(files) - failures, "failed": failures}, ensure_ascii=False))
+    print(json.dumps(
+        {"exported": len(files) - failures - skipped, "skipped": skipped, "failed": failures},
+        ensure_ascii=False,
+    ))
     return 1 if failures else 0
 
 
@@ -100,6 +109,16 @@ def cmd_verify(args: argparse.Namespace) -> int:
     report = summarise(verdicts)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["failed"] == 0 else 1
+
+
+def _slide_number(stem: str, fallback: int) -> int:
+    """Read the page number out of a snippet name such as ``main-003_c01``.
+
+    Falls back to the position in the batch, which is all a plain file name
+    offers. The identifier is authoritative because it survives re-batching.
+    """
+    match = re.search(r"-(\d+)(?:_c\d+)?$", stem)
+    return int(match.group(1)) if match else fallback
 
 
 def _verification_pairs(vault: Path, reference_root: Path | None):

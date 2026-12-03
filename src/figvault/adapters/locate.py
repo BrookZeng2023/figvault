@@ -108,5 +108,11 @@ def temp_root() -> Path:
 
 
 def soffice_profile() -> Path:
-    """A private LibreOffice profile so concurrent runs do not collide."""
-    return temp_root() / f"lo-profile-{sys.platform}"
+    """A private LibreOffice profile, scoped to this process.
+
+    LibreOffice takes a single-instance lock per profile, so two concurrent
+    conversions sharing one would serialise or fail. Scoping by pid lets a caller
+    shard a large vault across processes; the profile is still reused within one
+    process, which is where the costly first-run initialisation lands.
+    """
+    return temp_root() / f"lo-profile-{sys.platform}-{os.getpid()}"

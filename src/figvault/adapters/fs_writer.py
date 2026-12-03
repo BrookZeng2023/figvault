@@ -27,13 +27,18 @@ class FileSystemAssetWriter:
             raise InvalidAsset(f"unsafe asset id: {asset_id!r}")
         return self._root / asset_id
 
-    def write(self, asset_id: str, files: Mapping[str, bytes]) -> Path:
-        """Write ``files`` into the asset directory and return it."""
+    def write(self, asset_id: str, files: Mapping[str, bytes]) -> Path | None:
+        """Write ``files`` into the asset directory and return it.
+
+        Returns ``None`` when the asset is already present and this writer is not
+        allowed to overwrite it. Rewriting is the destructive choice, so it stays
+        opt-in, but being told to keep existing work is not an error.
+        """
         if MANIFEST_NAME not in files:
             raise InvalidAsset("asset files must include asset.json")
         target = self._target(asset_id)
         if target.exists() and not self._overwrite:
-            raise InvalidAsset(f"asset already exists: {asset_id}")
+            return None
 
         target.mkdir(parents=True, exist_ok=True)
         for name, payload in files.items():

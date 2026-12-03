@@ -34,11 +34,12 @@ def test_filename_cannot_escape_the_asset(tmp_path):
         writer.write("a", {"asset.json": b"{}", "../x.svg": b""})
 
 
-def test_existing_asset_is_protected_when_requested(tmp_path):
-    FileSystemAssetWriter(tmp_path).write("a", {"asset.json": b"{}"})
+def test_existing_asset_is_kept_and_reported_as_skipped(tmp_path):
+    """Keeping existing work is a skip, not a failure — otherwise resume runs die."""
+    FileSystemAssetWriter(tmp_path).write("a", {"asset.json": b'{"v":1}'})
     guarded = FileSystemAssetWriter(tmp_path, overwrite=False)
-    with pytest.raises(InvalidAsset):
-        guarded.write("a", {"asset.json": b"{}"})
+    assert guarded.write("a", {"asset.json": b'{"v":2}'}) is None
+    assert (tmp_path / "a" / "asset.json").read_bytes() == b'{"v":1}'
 
 
 def test_overwrite_leaves_no_partial_files(tmp_path):

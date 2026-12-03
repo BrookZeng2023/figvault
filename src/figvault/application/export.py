@@ -142,6 +142,9 @@ def _default_license() -> License:
     return PROPRIETARY
 
 
-def publish(asset: Asset, files: dict[str, bytes], writer: AssetWriter) -> Path:
-    """Persist an asset produced by :func:`build_asset`."""
+def publish(asset: Asset, files: dict[str, bytes], writer: AssetWriter) -> Path | None:
+    """Persist an asset produced by :func:`build_asset`.
+
+    Returns ``None`` when the asset was left alone because it already existed.
+    """
     return writer.write(asset.identifier, files)
